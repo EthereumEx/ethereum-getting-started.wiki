@@ -35,10 +35,12 @@ For simplicity, when it comes to compiling your apps we recommend using an onlin
 ## Deploying your first dApp
 
 On this stack you can start by cloning a boilerplate dApp and running Meteor. For example: 
+
     mkdir dApps
     cd dApps
     git clone https://github.com/SilentCicero/meteor-dapp-boilerplate.git
     cd meteor-dapp-boilerplate
     cd apps
     meteor
+
 If you have a geth rpc instance running in a different terminal window, just open a browser to http://localhost:3000 to view this app in action. 
