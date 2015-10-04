@@ -1,4 +1,6 @@
-The goal here is to provide a walkthrough of the steps needed to install an ethereum client and start developing decentralized applications and smart contracts. Ethereum is a robust decentralized platform, with multiple full stack options, but for this session we're going to proceed using the Go client (geth) and MeteorJS. We're making the assumption that you have Git installed and have admin rights to install any needed packages on your system. 
+This "Getting Started" guide is designed to help developers set up a local ethereum test network and start developing decentralized applications and smart contracts with minimal friction. Ethereum itself is a robust platform, with multiple full stack options, but for this walkthrough focus on using the Go client (geth) and MeteorJS stack.
+
+Technical note: A local node / private blockchain will be set up during the hackathon, and the intranet IP address for your <code>geth --rpc</code> connections to that private node will be made available during setup for the hackathon. Of course, you can also set up a node quite easily for your own pre-hackathon development and testing, and instructions for how to do that are provided below. Given that development is being done in a testing environment off of the main-net, you do not need to purchase any ether to operate your code; the simple <code> --mine</code> flag will be sufficient to generate locally usable ether. 
 
 # Getting Started
 
@@ -35,7 +37,6 @@ There are two main approaches here: host your own compiler, or use an online ver
 For simplicity, when it comes to compiling your apps we recommend using an online compiler (run locally or remotely): Cosmo <http://cosmo.to/> or RealTime Solidity Compiler <https://chriseth.github.io/browser-solidity/>. 
 
 
-
 ## Deploying your first dApp
 
 On this stack you can start by cloning a boilerplate dApp and running Meteor. For example: 
@@ -49,3 +50,8 @@ On this stack you can start by cloning a boilerplate dApp and running Meteor. Fo
 
 If you have a geth rpc instance running in a different terminal window, just open a browser to http://localhost:3000 to view this app in action. 
 
+
+## Private Blockchain or Local Cluster
+A private network is an ethereum blockchain with trusted nodes, and is usually operated within a single organization that wants to ensure the data written to the blockchain is not accessible or viewable outside of the organization (such as a bank). For instructions on setting up a private blockchain see <https://github.com/ethereum/go-ethereum/wiki/Setting-up-private-network-or-local-cluster>. For a discussion on the nature of private and consortium blockchains, see <https://blog.ethereum.org/2015/08/07/on-public-and-private-blockchains/>, 
+
+Note that for the hackathon, a single node (described above) is fine. 
