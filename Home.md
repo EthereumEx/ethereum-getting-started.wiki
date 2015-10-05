@@ -1,10 +1,10 @@
-This "Getting Started" guide is designed to help developers set up a local ethereum test network and start developing decentralized applications and smart contracts with minimal friction. Ethereum itself is a robust platform, with multiple full stack options, but for this walkthrough focus on using the Go client (geth) and MeteorJS stack. For a full guide to installing, using, and developing on the Ethereum platform please visit <https://guide.ethereum.org>.
+This "Getting Started" guide is designed to help developers set up a local ethereum test network and start developing decentralized applications and smart contracts with minimal friction. Ethereum itself is a robust platform, with multiple full stack options, but for this walkthrough focus on using the Go client (geth) and MeteorJS stack. For a full guide to installing, using, and developing on the Ethereum platform please visit <https://ethereum.gitbooks.io/frontier-guide/content/>.
 
 Technical note: A local node / private blockchain will be set up during the hackathon, and the intranet IP address for your <code>geth --rpc</code> connections for that private node will be made available during setup for the hackathon. Of course, you can also set up a node quite easily for your own pre-hackathon development and testing, and instructions for how to do that are provided below. Fortunately, given that development is being done in a testing environment off of the main-net, you do not need to purchase any ether to operate your code; the simple <code> --mine</code> flag will be sufficient to generate locally usable ether. 
 
 # Getting Started
 
-## Ethereum Installation and Running a Node
+## Ethereum Installation
 The ethereum commands and operations are the same across systems, but the mechanisms for installing Geth and other Ethereum clients differs across platforms. (<a href="https://github.com/ethereum/go-ethereum/wiki/Building-Ethereum">Full instructions</a>). To install on linux (Ubuntu) run the follow commands: 
 
     sudo apt-get install software-properties-common
@@ -12,12 +12,12 @@ The ethereum commands and operations are the same across systems, but the mechan
     sudo apt-get update
     sudo apt-get install ethereum
 
-*Mac*: You will need the "<a href="http://brew.sh/">Homebrew</a>" packages.
+**Mac**: You will need the "<a href="http://brew.sh/">Homebrew</a>" packages.
   
     brew tap ethereum/ethereum
     brew install ethereum
 
-*Windows*: You will need to install the <a href="stable">chocolatey.org</a> system, and then install Geth from its package manager. From the PowerShell:
+**Windows**: You will need to install the <a href="stable">chocolatey.org</a> system, and then install Geth from its package manager. From the PowerShell:
 
     PS\:> iex ((new-object net.webclient).DownloadString('https://chocolatey.org/install.ps1'))
 
@@ -25,11 +25,11 @@ and then
 
     choco install geth-stable
     
-#### Setting up a Geth account
+## Setting up a Geth account
 The first thing to do after installation is set up a local account. Run  <code> geth account new </code> from the terminal to create a new local account. If you already have a wallet, import it using <code>geth import wallet /path/to/wallet.json</code>. You can list the wallets/accounts on your system by running <code>geth account list</code>. A full set of <a href="https://github.com/ethereum/go-ethereum/wiki/Command-Line-Options">geth commands</a> by typing <code>geth --help</code>. 
 
-#### Console
-Ethereum uses a javascript runtime environment (JSRE) that can be used in either interactive (console) or non-interactive (script) mode: <https://github.com/ethereum/go-ethereum/wiki/JavaScript-Console>. 
+## Console
+Ethereum uses a javascript runtime environment (JSRE) that can be used in either interactive (console) or non-interactive (script) mode: <https://github.com/ethereum/go-ethereum/wiki/JavaScript-Console>. Accessing the console is a matter of running <code>geth console</code>, with various flags to suit particular purposes. The default console has a high level of verbosity, and will show information about blockchain synchronization and downloading operations. To move such output to a text file and out of the console display screen, use <code>geth console 2>> geth.log</code>
  
 
 ### Local Test Node
