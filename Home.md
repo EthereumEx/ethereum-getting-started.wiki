@@ -1,11 +1,21 @@
-This "Getting Started" guide is designed to help developers set up a local ethereum test network and start developing decentralized applications and smart contracts with minimal friction. Ethereum itself is a robust platform, with multiple full stack options, but for this walkthrough focus on using the Go client (geth) and MeteorJS stack. For a full guide to installing, using, and developing on the Ethereum platform please visit <https://ethereum.gitbooks.io/frontier-guide/content/>.
-
-Technical note: A local node / private blockchain will be set up during the hackathon, and the intranet IP address for your <code>geth --rpc</code> connections for that private node will be made available during setup for the hackathon. Of course, you can also set up a node quite easily for your own pre-hackathon development and testing, and instructions for how to do that are provided below. Fortunately, given that development is being done in a testing environment off of the main-net, you do not need to purchase any ether to operate your code; the simple <code> --mine</code> flag will be sufficient to generate locally usable ether. 
-
 # Getting Started
+Ethereum dApps are decentralized applications that store their program code on the blockchain (either the main-net or private/consortium blockchains), and are accessed on the frontend by Javascript APIs. In this guide we will provide the links and essential instructions for getting started with dApp development. Robust documentation is also available for using various features of the Ethereum platform, and the following links provide can be used for as a reference for accessing any documentation that you may need for your dApp development during the hackathon.  
+
+* [Frontier Guide](https://ethereum.gitbooks.io/frontier-guide/content/)
+* [Ethereum Development Tutorial](https://github.com/ethereum/wiki/wiki/Ethereum-Development-Tutorial)
+* [Ethereum JavaScript API](https://github.com/ethereum/wiki/wiki/JavaScript-API) 
+* [Building Ethereum (Go client)](https://github.com/ethereum/go-ethereum/wiki/Building-Ethereum)
+* [Ethereum Forums](https://forum.ethereum.org/)
+* [List of dApps](http://dapps.ethercasts.com/); some are open-source. 
+
+We'll start by going through the steps needed to deploy a dApp using the Geth (Go) client with a MeteorJS frontend for our stack path. Ethereum is made to be as general as possible, and there are several development paths that you can take depending on your preferences. 
+
+Hackathon note: A local node / private blockchain will be set up during the hackathon, and the intranet IP address for your <code>geth --rpc</code> connections for that private node will be made available during setup for the hackathon. Of course, you can also set up a node quite easily for your own pre-hackathon development and testing, and instructions for how to do that are provided below. Fortunately, given that development is being done in a testing environment off of the main-net, you do not need to purchase any ether to operate your code; the simple <code> --mine</code> flag will be sufficient to generate locally usable ether. 
+
+
 
 ## Ethereum Installation
-The ethereum commands and operations are the same across systems, but the mechanisms for installing Geth and other Ethereum clients differs across platforms. (<a href="https://github.com/ethereum/go-ethereum/wiki/Building-Ethereum">Full instructions</a>). To install on linux (Ubuntu) run the follow commands: 
+To install on linux (Ubuntu) run the follow commands: 
 
     sudo apt-get install software-properties-common
     sudo add-apt-repository -y ppa:ethereum/ethereum
@@ -24,42 +34,39 @@ The ethereum commands and operations are the same across systems, but the mechan
 and then
 
     choco install geth-stable
+
     
-## Setting up a Geth account
-The first thing to do after installation is set up a local account. Run  <code> geth account new </code> from the terminal to create a new local account. If you already have a wallet, import it using <code>geth import wallet /path/to/wallet.json</code>. You can list the wallets/accounts on your system by running <code>geth account list</code>. A full set of <a href="https://github.com/ethereum/go-ethereum/wiki/Command-Line-Options">geth commands</a> by typing <code>geth --help</code>. 
-
-## Console
-Ethereum uses a javascript runtime environment (JSRE) that can be used in either interactive (console) or non-interactive (script) mode: <https://github.com/ethereum/go-ethereum/wiki/JavaScript-Console>. Accessing the console is a matter of running <code>geth console</code>, with various flags to suit particular purposes. The default console has a high level of verbosity, and will show information about blockchain synchronization and downloading operations. To move such output to a text file and out of the console display screen, use <code>geth console 2>> geth.log</code>
+## Setting up a Geth account and Using the Console
+The first thing to do after installation is set up a local ethereum account: 
  
+    geth account new 
 
-### Local Test Node
-Ethereum makes it easy to set up your node or private blockchain:
+You will be asked for a passwordIf you already have a wallet, import it using <code>geth import wallet /path/to/wallet.json</code>.  A full set of <a href="https://github.com/ethereum/go-ethereum/wiki/Command-Line-Options">geth commands</a> can be found by typing <code>geth --help</code>. For our purposes, the next step is to run the console with some options that will create a local testing node and start mining some test ether:
 
-     geth --rpc --rpcaddr="0.0.0.0" --rpccorsdomain="*" --mine --unlock=0 --verbosity=5 --maxpeers=0 --minerthreads="4" 
+  geth --rpc --rpcaddr="0.0.0.0" --rpccorsdomain="*" --mine --unlock=0 --verbosity=5 --maxpeers=0 --minerthreads="4" 
 
-This will autogenerate a DAG file, which will take about 5 to 10 minutes to create; once generated it will be reused for future instances of geth on your system. Using this command you will have a local node that is serving http://localhost:3000, but you can change the address, or connect to another system on your network by changing the <code> --rpcaddr="x.x.x.x"</code> value. Note that after you've mined a few blocks you can stop the process <code> ctl+z </code> and restart without the <code> --mine </code> option.
+On the first instantiation this will autogenerate a DAG file, which will take about 5 to 10 minutes to create; once generated it will be reused for future instances of geth on your system. After typing in your account password you will have a local node that is serving http://localhost:3000, but you can change the address, or connect to another system on your network by changing the <code> --rpcaddr="x.x.x.x"</code> value. Note that after you've mined a few blocks you can stop the process <code> ctl+z </code> and restart without the <code> --mine </code> option.
 
-For more information about geth, and relevant command line options, please see <https://github.com/ethereum/go-ethereum/wiki> 
-
-#### Meteor Installation 
-Linux & Mac: To install meteor from your terminal, run <code>curl https://install.meteor.com/ | sh</code> from the terminal. 
-
-Windows: Download the binary: <a href="https://install.meteor.com/windows">https://install.meteor.com/windows</a>
-
-
+Note that the default console has a high level of verbosity, and will show information about blockchain synchronization and downloading operations. To move such output to a text file and out of the console display screen, use <code>geth console 2>> geth.log</code>
+  
 ## Deploying your first dApp
-Let's start with a sample dApp
-On this stack you can start by cloning a boilerplate dApp and running Meteor. For example: 
+For our first dApp example we will use Geth and MeteorJS. If MeteorJS isn't already installed, do so now: 
 
-    mkdir dApps
-    cd dApps
+**Linux & Mac**: To install meteor from your terminal, run <code>curl https://install.meteor.com/ | sh</code> from the terminal. 
+
+**Windows**: Download the binary: <a href="https://install.meteor.com/windows">https://install.meteor.com/windows</a>
+
+To start using a dApp we can grab one from github. Let's try the following example. From the terminal or command prompt:
+
+    mkdir dapps
+    cd dapps
     git clone https://github.com/SilentCicero/meteor-dapp-boilerplate.git
     cd meteor-dapp-boilerplate
     cd apps
     meteor
 
-If you have a geth rpc instance running in a different terminal window, just open a browser to http://localhost:3000 to view this app in action. 
-
+In a separate window make sure that you have your geth rpc instance (described above) running in the background. From the browser now go to http://localhost:3000 to view this app in action. This is a simple app: it just shows the current ether balances of your local wallets. 
+ 
 ## Writing and Compiling your First Contract
 There are two main approaches here: host your own compiler, or use an online version. Ethereum has a nice walkthrough for writing your first contract, and instructions for compiling that using <code>solc</code> or an online solidity compiler. Please read: <https://github.com/ethereum/go-ethereum/wiki/Contract-Tutorial>. This page also includes several excellent examples of smart contracts: greeter, crypto coin, crowdfunder, and a decentralized democracy system.
 
