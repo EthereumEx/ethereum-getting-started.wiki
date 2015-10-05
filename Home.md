@@ -1,20 +1,27 @@
-This "Getting Started" guide is designed to help developers set up a local ethereum test network and start developing decentralized applications and smart contracts with minimal friction. Ethereum itself is a robust platform, with multiple full stack options, but for this walkthrough focus on using the Go client (geth) and MeteorJS stack.
+This "Getting Started" guide is designed to help developers set up a local ethereum test network and start developing decentralized applications and smart contracts with minimal friction. Ethereum itself is a robust platform, with multiple full stack options, but for this walkthrough focus on using the Go client (geth) and MeteorJS stack. For a full guide to installing, using, and developing on the Ethereum platform please visit <https://guide.ethereum.org>.
 
-Technical note: A local node / private blockchain will be set up during the hackathon, and the intranet IP address for your <code>geth --rpc</code> connections to that private node will be made available during setup for the hackathon. Of course, you can also set up a node quite easily for your own pre-hackathon development and testing, and instructions for how to do that are provided below. Given that development is being done in a testing environment off of the main-net, you do not need to purchase any ether to operate your code; the simple <code> --mine</code> flag will be sufficient to generate locally usable ether. 
+Technical note: A local node / private blockchain will be set up during the hackathon, and the intranet IP address for your <code>geth --rpc</code> connections for that private node will be made available during setup for the hackathon. Of course, you can also set up a node quite easily for your own pre-hackathon development and testing, and instructions for how to do that are provided below. Fortunately, given that development is being done in a testing environment off of the main-net, you do not need to purchase any ether to operate your code; the simple <code> --mine</code> flag will be sufficient to generate locally usable ether. 
 
 # Getting Started
 
-## Linux Installation and Running a Node
-For the latest development snapshot, both ppa:ethereum/ethereum and ppa:ethereum/ethereum-dev are needed. If you want the stable version from the last PoC release, add only the first one.
+## Ethereum Installation and Running a Node
+To install on linux (Ubuntu) run the follow commands:
 
     sudo apt-get install software-properties-common
     sudo add-apt-repository -y ppa:ethereum/ethereum
-    sudo add-apt-repository -y ppa:ethereum/ethereum-dev
     sudo apt-get update
     sudo apt-get install ethereum
-After installing, run <code> geth account new </code> from the terminal / command line to create an account on your node.
 
-To run your own test node, in a new terminal run 
+
+#### Setting up a Geth account
+The first thing to do after installation is set up a local account. Run  <code> geth account new </code> from the terminal to create a new local account. If you already have a wallet, import it using <code>geth import wallet /path/to/wallet.json</code>. You can list the wallets/accounts on your system by running <code>geth account list</code>. A full set of <a href="https://github.com/ethereum/go-ethereum/wiki/Command-Line-Options">geth commands</a> by typing <code>geth --help</code>. 
+
+#### Console
+Ethereum uses a javascript runtime environment (JSRE) that can be used in either interactive (console) or non-interactive (script) mode: <https://github.com/ethereum/go-ethereum/wiki/JavaScript-Console>. 
+ 
+
+### Local Test Node
+Ethereum makes it easy to set up your node or private blockchain:
 
      geth --rpc --rpcaddr="0.0.0.0" --rpccorsdomain="*" --mine --unlock=0 --verbosity=5 --maxpeers=0 --minerthreads="4" 
 
@@ -23,22 +30,13 @@ This will autogenerate a DAG file, which will take about 5 to 10 minutes to crea
 For more information about geth, and relevant command line options, please see <https://github.com/ethereum/go-ethereum/wiki> 
 
 #### Meteor Installation 
-To install meteor from your terminal, run <code>curl https://install.meteor.com/ | sh</code> from the terminal. 
+Linux & Mac: To install meteor from your terminal, run <code>curl https://install.meteor.com/ | sh</code> from the terminal. 
 
-
-## Installing on Windows
-
-To install meteor: <a href="https://install.meteor.com/windows">https://install.meteor.com/windows</a>
-
-
-## Writing and Compiling your First Contract
-There are two main approaches here: host your own compiler, or use an online version. Ethereum has a nice walkthrough for writing your first contract, and instructions for compiling that using <code>solc</code> or an online solidity compiler. Please read: <https://github.com/ethereum/go-ethereum/wiki/Contract-Tutorial>. This page also includes several excellent examples of smart contracts: greeter, crypto coin, crowdfunder, and a decentralized democracy system.
-
-For simplicity, when it comes to compiling your apps we recommend using an online compiler (run locally or remotely): Cosmo <http://cosmo.to/> or RealTime Solidity Compiler <https://chriseth.github.io/browser-solidity/>. 
+Windows: Download the binary: <a href="https://install.meteor.com/windows">https://install.meteor.com/windows</a>
 
 
 ## Deploying your first dApp
-
+Let's start with a sample dApp
 On this stack you can start by cloning a boilerplate dApp and running Meteor. For example: 
 
     mkdir dApps
@@ -49,6 +47,11 @@ On this stack you can start by cloning a boilerplate dApp and running Meteor. Fo
     meteor
 
 If you have a geth rpc instance running in a different terminal window, just open a browser to http://localhost:3000 to view this app in action. 
+
+## Writing and Compiling your First Contract
+There are two main approaches here: host your own compiler, or use an online version. Ethereum has a nice walkthrough for writing your first contract, and instructions for compiling that using <code>solc</code> or an online solidity compiler. Please read: <https://github.com/ethereum/go-ethereum/wiki/Contract-Tutorial>. This page also includes several excellent examples of smart contracts: greeter, crypto coin, crowdfunder, and a decentralized democracy system.
+
+For simplicity, when it comes to compiling your apps we recommend using an online compiler (run locally or remotely): Cosmo <http://cosmo.to/> or RealTime Solidity Compiler <https://chriseth.github.io/browser-solidity/>. 
 
 
 ## Private Blockchain or Local Cluster
