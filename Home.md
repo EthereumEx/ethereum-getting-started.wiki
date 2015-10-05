@@ -5,14 +5,26 @@ Technical note: A local node / private blockchain will be set up during the hack
 # Getting Started
 
 ## Ethereum Installation and Running a Node
-To install on linux (Ubuntu) run the follow commands:
+The ethereum commands and operations are the same across systems, but the mechanisms for installing Geth and other Ethereum clients differs across platforms. (<a href="https://github.com/ethereum/go-ethereum/wiki/Building-Ethereum">Full instructions</a>). To install on linux (Ubuntu) run the follow commands: 
 
     sudo apt-get install software-properties-common
     sudo add-apt-repository -y ppa:ethereum/ethereum
     sudo apt-get update
     sudo apt-get install ethereum
 
+*Mac*: You will need the "<a href="http://brew.sh/">Homebrew</a>" packages.
+  
+    brew tap ethereum/ethereum
+    brew install ethereum
 
+*Windows*: You will need to install the <a href="stable">chocolatey.org</a> system, and then install Geth from its package manager. From the PowerShell:
+
+    PS\:> iex ((new-object net.webclient).DownloadString('https://chocolatey.org/install.ps1'))
+
+and then
+
+    choco install geth-stable
+    
 #### Setting up a Geth account
 The first thing to do after installation is set up a local account. Run  <code> geth account new </code> from the terminal to create a new local account. If you already have a wallet, import it using <code>geth import wallet /path/to/wallet.json</code>. You can list the wallets/accounts on your system by running <code>geth account list</code>. A full set of <a href="https://github.com/ethereum/go-ethereum/wiki/Command-Line-Options">geth commands</a> by typing <code>geth --help</code>. 
 
