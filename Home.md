@@ -1,5 +1,7 @@
 # Getting Started
-Ethereum dApps are decentralized applications that store their program code on the blockchain (either the main-net or private/consortium blockchains), and are accessed on the frontend by Javascript APIs. In this guide we will provide the links and essential instructions for getting started with dApp development. Robust documentation is also available for using various features of the Ethereum platform, and the following links provide can be used for as a reference for accessing any documentation that you may need for your dApp development during the hackathon.  
+Ethereum dApps have two key components:  the on-blockchain code that is used for high security guarantees on a public or private blockchain (server-like), and the local front ends that provide user interface and off-blockchain functionality to the user (client-like).
+
+In this guide we provide basic instructions for getting started with dApp development by using the Geth blockchain client for interacting with the blockchain and MeteorJS to create an HTML5 front end that interacts with it via Javascript APIs. For further details on each component of this stack, or to explore some of the many other possibilities for developing dApps on Ethereum, feel free to consult the following links as a reference:
 
 * [Frontier Guide](https://ethereum.gitbooks.io/frontier-guide/content/)
 * [Ethereum Development Tutorial](https://github.com/ethereum/wiki/wiki/Ethereum-Development-Tutorial)
@@ -8,13 +10,12 @@ Ethereum dApps are decentralized applications that store their program code on t
 * [Ethereum Forums](https://forum.ethereum.org/)
 * [List of dApps](http://dapps.ethercasts.com/); some are open-source. 
 
-We'll start by going through the steps needed to deploy a dApp using the Geth (Go) client with a MeteorJS frontend for our stack path. Ethereum is made to be as general as possible, and there are several development paths that you can take depending on your preferences. 
+Let's begin by getting our stack set up.  Although developing dApps that use the public Ethereum blockchain is in some sense no different than using a private blockchain or a local test blockchain, a few practical factors make it easier to start with controlled environments.  This guide will show you how to set up your own local blockchain for testing so that you don't have to worry about things like obtaining ether to pay for blockchain space.  During the hackathon itself, we will also make available a shared private blockchain on a designated IP address so that different teams and machines can easily interoperate or take advantage of shared tools.
 
-Hackathon note: A local node / private blockchain will be set up during the hackathon, and the intranet IP address for your <code>geth --rpc</code> connections for that private node will be made available during setup for the hackathon. Of course, you can also set up a node quite easily for your own pre-hackathon development and testing, and instructions for how to do that are provided below. Fortunately, given that development is being done in a testing environment off of the main-net, you do not need to purchase any ether to operate your code; the simple <code> --mine</code> flag will be sufficient to generate locally usable ether. 
+## Installing the Geth Ethereum client
 
+A variety of easy installation methods are available, depending on your OS.
 
-
-## Ethereum Installation
 To install on linux (Ubuntu) run the follow commands: 
 
     sudo apt-get install software-properties-common
@@ -37,11 +38,11 @@ and then
 
     
 ## Setting up a Geth account and Using the Console
-The first thing to do after installation is set up a local ethereum account: 
+The first thing you should do after installation is to accept the disclaimer and set up a local ethereum account.  You can do both by running:
  
     geth account new 
 
-You will be asked for a passwordIf you already have a wallet, import it using <code>geth import wallet /path/to/wallet.json</code>.  A full set of <a href="https://github.com/ethereum/go-ethereum/wiki/Command-Line-Options">geth commands</a> can be found by typing <code>geth --help</code>. For our purposes, the next step is to run the console with some options that will create a local testing node and start mining some test ether:
+After accepting the disclaimer, you will be asked to enter a password.  A full set of <a href="https://github.com/ethereum/go-ethereum/wiki/Command-Line-Options">geth commands</a> can be found by typing <code>geth --help</code>. For our purposes, the next step is to run the console with some options that will create a local testing node and start mining some test ether:
 
   geth --rpc --rpcaddr="0.0.0.0" --rpccorsdomain="*" --mine --unlock=0 --verbosity=5 --maxpeers=0 --minerthreads="4" 
 
