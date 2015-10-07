@@ -36,14 +36,15 @@ To install on linux (Ubuntu) run the follow commands:
     brew tap ethereum/ethereum
     brew install ethereum
 
-**Windows**: You will need to install the <a href="stable">chocolatey.org</a> system, and then install Geth from its package manager. From the PowerShell:
+**Windows**: You will need to install the [chocolatey.org](https://chocolatey.org/) system, and then install Geth from its package manager. From an administrative command prompt run:
 
-    PS\:> iex ((new-object net.webclient).DownloadString('https://chocolatey.org/install.ps1'))
+    @powershell -NoProfile -ExecutionPolicy Bypass -Command "iex ((new-object net.webclient).DownloadString('https://chocolatey.org/install.ps1'))" && SET PATH=%PATH%;%ALLUSERSPROFILE%\chocolatey\bin
 
 and then
 
-    choco install geth-stable
+    choco install geth-stable --version=1.2.2.0
 
+By default choco installs geth in an obscure directory:  it can be found in C:\ProgramData\chocolatey\lib\geth-stable\tools if you want to run it or add it to your system path.
     
 ## Setting up a Geth account and Using the Console
 To run Geth with your private test blockchain, we will pass it our genesis block with the --genesis parameter, and our unique network id with the --networkid parameter.  If you are interested in further customisation, such as using a different user or data directory so that you can interact with both your private test chain and the public network, refer to the documentation [here](http://tech.lab.carl.pro/kb/ethereum/testnet_setup).
