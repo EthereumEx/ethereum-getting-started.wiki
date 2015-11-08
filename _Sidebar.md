@@ -1,2 +1,2 @@
-### Local Node
+### Local Blockchain
 - [Local Node](https://github.com/ledgerlabs/wiki/localnode)
