@@ -19,8 +19,8 @@ When you are ready to deploy your own custom blockchain, run the following comma
 
 (B) Instatiate and run the new network; the genesis command <code>--genesis customgenesis.json</json> only needs to run once for your private network:
 
-<code> geth --genesis customgenesis.json --datadir="~/test/" --networkid 23422 --rpc --rpccorsdomain="*" --rpcport="8545" --minerthreads="1" --mine --nodiscover --maxpeers=0 console </code>
-
+```geth --genesis customgenesis.json --datadir="~/test/" --networkid 23422 --rpc --rpccorsdomain="*" --rpcport="8545" --minerthreads="1" --mine --nodiscover --maxpeers=0 console
+```
 There are a few things to note about the options here. 
 
 * <code>--unlock 0 </code> This unlocks the first account on the system. Important if the contract you deploy on this node needs to send funds from its main account. 
