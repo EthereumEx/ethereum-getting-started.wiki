@@ -39,4 +39,4 @@ There are a few things to note about the options here.
 
 
 ###Smart Contracts / Decentralized Applications
-While the geth instance is installed, you can call that instance from your online compiler or deployed application. For compiling, you can use [Cosmo.to](http://cosmo.to) or [Realtime Solidity Compiler](https://chriseth.github.io/browser-solidity/). When your application is deployed, you can point your web3.js instance to localhost:8545 directly.  For an example, please download and deploy [Meteor-Bolilerplate-dapp](https://github.com/SilentCicero/meteor-dapp-boilerplate#deployment).
+While the geth instance is running in a separate terminal window, you can call your private blockchain instance from your online compiler or deployed application. For compiling, you can use [Cosmo.to](http://cosmo.to) or [Realtime Solidity Compiler](https://chriseth.github.io/browser-solidity/). When your application is deployed, you can point your web3.js instance to localhost:8545 directly.  For an example, please download and deploy [Meteor-Bolilerplate-dapp](https://github.com/SilentCicero/meteor-dapp-boilerplate#deployment).
