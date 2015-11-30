@@ -5,10 +5,13 @@ In this guide we provide basic instructions for getting started with dApp develo
 
 * [Frontier Guide](https://ethereum.gitbooks.io/frontier-guide/content/)
 * [Ethereum Development Tutorial](https://github.com/ethereum/wiki/wiki/Ethereum-Development-Tutorial)
+* [Solidity Tutorial](https://github.com/ethereum/wiki/wiki/Solidity-Tutorial)
+* [Mix IDE](https://github.com/ethereum/wiki/wiki/Mix:-The-DApp-IDE)
 * [Ethereum JavaScript API](https://github.com/ethereum/wiki/wiki/JavaScript-API) 
 * [Building Ethereum (Go client)](https://github.com/ethereum/go-ethereum/wiki/Building-Ethereum)
 * [Ethereum Forums](https://forum.ethereum.org/)
 * [List of dApps](http://dapps.ethercasts.com/); some are open-source. 
+* [dApp Builder](https://github.com/SilentCicero/meteor-dapp-builder)
 
 Let's begin by getting our stack set up.  Although developing dApps that use the public Ethereum blockchain is in some sense no different than using a private blockchain or a local test blockchain, a few practical factors make it easier to start with controlled environments.  This guide will show you how to set up your own local blockchain for testing so that you don't have to worry about things like obtaining ether to pay for blockchain space.  During the hackathon itself, we will also make available a shared private blockchain on a designated IP address so that different teams and machines can easily interoperate or take advantage of shared tools.
 
@@ -57,7 +60,7 @@ When it launches, there will be a disclaimer to agree to, and you will be asked 
 
 Now we want to put it into action.  Run Geth again, this time using the following options (again replacing the networkid with your own of course):
 
-    geth --genesis customgenesis.json --networkid 12345 --rpc --rpccorsdomain="*" --ipcapi "admin,eth,miner" --rpcapi "eth,web3" --mine --unlock=0 --verbosity=5 --maxpeers=0 --nodiscover --minerthreads="4" console
+    geth --genesis customgenesis.json --networkid 12345 --rpc --rpccorsdomain="*" --mine --unlock=0  --maxpeers=0 --nodiscover --minerthreads="2" console
 
 This time geth may take a while to start up, because we have passed options to begin mining on our test blockchain.  Geth will also prompt you for your password since we have asked it to unlock your account for RPC access.  For a full list of options that can be passed to Geth, feel free to refer [here](https://github.com/ethereum/go-ethereum/wiki/Command-Line-Options) or simply use the --help parameter.
 
@@ -67,8 +70,11 @@ If mining heats up your computer too much (by consuming 100% of your CPU, as it 
 
     geth console 2>> geth.log
 
+We have included more in-depth instructions for deploying your own private blockchain in [Local Node](https://github.com/ledgerlabs/ethereum-getting-started/wiki/local-node) section of this wiki. The contract code that you write and deploy on your private testnet can also be deployed on the main ethereum network if you have purchased or acquired ether; in the meantime, testnet and private ether is free. 
   
 ## Deploying your first dApp
+There are several ways to develop and deploy a smart contract, but for this guide we are focusing entirely on using Geth and MeteorJS. If you want a different stack, please consider using the [Mix IDE](https://github.com/ethereum/wiki/wiki/Mix:-The-DApp-IDE).
+
 In order to deploy your first dApp, we need to get MeteorJS set up. If it isn't already installed on your system, go ahead and install it: 
 
 **Linux & Mac**: From a terminal, run <code>curl https://install.meteor.com/ | sh</code>. 
@@ -93,17 +99,17 @@ Meteor may take a little while to download and install any necessary components,
 If the balance functionality is working properly, select the "View2" option from the top right to try deploying a simple "Multiplying" contract.  Congratulations!  You have deployed an Ethereum smart contract!
  
 ## Writing and Compiling a Contract of Your Own
-To start writing your own on-blockchain "contract" code, you will need a compiler for the Ethereum virtual machine.  You could host your own, but using an online version is much easier.  For this guide we recommend using [Cosmo](http://cosmo.to/), which can both compile your contract and deploy it to the geth client running on your localhost.
+To start writing your own on-blockchain "contract" code, you will need a compiler for the Ethereum virtual machine.  You could host your own, but using an online version is much easier.  For this guide we recommend using [Cosmo](http://cosmo.to/) or [Real-time Solidity Compiler](https://chriseth.github.io/browser-solidity/), which can both compile your contract and deploy it to the geth client running on your localhost.
 
 To compile your first smart contract, you can select one of the many examples from [this tutorial](https://github.com/ethereum/go-ethereum/wiki/Contract-Tutorial) or any of the default examples that Cosmo loads with.  You can ignore the instructions on the page about installing your own compiler unless you're interested in doing so.
 
 On the left of Cosmo you will see high level source code for the smart contract.  The language these contracts are written in is called "Solidity" but it is very similar to any other object-oriented language such as Java or C++.  On the middle right, you can see the contract's interface (which enables it to be easily called) and the opcodes of the compiled contract in the language of the ethereum virtual machine.  It is these opcodes which will actually be placed into the blockchain and run.
 
-To connect Cosmo to your running node, change the port in the top right box ("rpc provider") to 8545 and press connect.  The console below should say "Web3 Connected" though it may give some other errors.
+To connect Cosmo to your running node, change the port in the top right box ("rpc provider") to 8545 and press connect.  The console below should say "Web3 Connected."
 
 Now you can press "DEPLOY" above the source code window and the example contract will be automatically deployed to your testing blockchain.  You can now use the Methods box to interact with your live contract.
 
-That's it!  To begin experimenting, feel free to modify either the MeteorJS boilerplate example, or just play around with smart contract design in Cosmo.  More detailed documentation of the <code>web3</code> javascript object used to connect your HTML5 apps with Geth and the on-blockchain Solidity smart contracts is available [here](https://github.com/ethereum/wiki/wiki/JavaScript-API).  During the deep dive we will be working a specific example in more detail and answering any question you might have (or just hit us up on the Slack in the #ethereum channel!
+That's it!  To begin experimenting, feel free to modify either the [MeteorJS boilerplate example](https://github.com/SilentCicero/meteor-dapp-boilerplate#deployment), or just play around with smart contract design in Cosmo or Realtime Solidity Compiler.  More detailed documentation of the <code>web3</code> javascript object used to connect your HTML5 apps with Geth and the on-blockchain Solidity smart contracts is available [here](https://github.com/ethereum/wiki/wiki/JavaScript-API).  We've also made a [dApp Builder program](https://github.com/SilentCicero/meteor-dapp-builder) that takes your contract code and outputs the HTML, JavaScript, and Bytecode for easy inclusion in your dApp interface. 
 
 ## Anatomy of an Ethereum Contract
 In this case we'll look at a simple storage program. 
@@ -253,3 +259,5 @@ contractInstance.get.call(function(err, result){
         console.log('Stored Value: ', result);
 });
 ```
+
+For more MeteorJS-based decentralized applications please check out <https://github.com/SilentCicero?tab=repositories>. 
