@@ -7,3 +7,4 @@
 - [Basic Contract]()
 - [Deploy Boilerplate](https://github.com/ledgerlabs/ethereum-getting-started/wiki/Deploying-Your-First-Contract)
 - [Auction]
+- [Anatomy of an Ethereum Contract](https://github.com/ledgerlabs/ethereum-getting-started/wiki/Anatomy-of-a-Contract)
