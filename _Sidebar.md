@@ -5,4 +5,5 @@
 
 ### Smart Contracts
 - [Basic Contract]
+- [Deploy Boilerplate][B(https://github.com/ledgerlabs/ethereum-getting-started/wiki/Deploying-Your-First-Contract)
 - [Auction]
