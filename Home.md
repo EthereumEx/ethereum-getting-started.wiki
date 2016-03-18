@@ -5,7 +5,8 @@ In this guide we provide basic instructions for getting started with dApp develo
 
 * [Homestead Documentation](https://ethereum-homestead.readthedocs.org/en/latest/)
 * [Ethereum Development Tutorial](https://github.com/ethereum/wiki/wiki/Ethereum-Development-Tutorial)
-* [Solidity Tutorial](https://github.com/ethereum/wiki/wiki/Solidity-Tutorial)
+* [Solidity Tutorial](https://solidity.readthedocs.org/en/latest/)
+* [Realtime Solidity Compiler](https://chriseth.github.io/browser-solidity/)
 * [Mix IDE](https://github.com/ethereum/wiki/wiki/Mix:-The-DApp-IDE)
 * [Ethereum JavaScript API](https://github.com/ethereum/wiki/wiki/JavaScript-API) 
 * [List of dApps](http://dapps.ethercasts.com/); some are open-source. 
