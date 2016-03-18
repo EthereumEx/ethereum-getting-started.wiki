@@ -4,6 +4,6 @@
 - [Local Node](https://github.com/ledgerlabs/ethereum-getting-started/wiki/local-node)
 
 ### Smart Contracts
-- [Basic Contract]
+- [Basic Contract]()
 - [Deploy Boilerplate][B(https://github.com/ledgerlabs/ethereum-getting-started/wiki/Deploying-Your-First-Contract)
 - [Auction]
