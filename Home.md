@@ -17,4 +17,4 @@ In this guide we provide basic instructions for getting started with dApp develo
 
 Let's begin by getting our stack set up.  Although developing dApps that use the public Ethereum blockchain is in some sense no different than using a private blockchain or a local test blockchain, a few practical factors make it easier to start with controlled environments.  This guide will show you how to set up your own local blockchain and write some contracts. Of course, it's a work in progress, and will be continually updated in collaboration with our Toronto Ethereum Developers meetup group http://www.meetup.com/Ethereum-Developers/.
 
-Each component has it's own page, accessible via the sidebar on the right hand side of this page.
+Each component has its own page, accessible via the sidebar on the right hand side of this page.
