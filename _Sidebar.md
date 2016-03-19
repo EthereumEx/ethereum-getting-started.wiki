@@ -6,5 +6,5 @@
 ### Smart Contracts
 - [Basic Contract](https://github.com/ledgerlabs/ethereum-getting-started/wiki/Basic-Contract): March 4th
 - [Deploy Boilerplate](https://github.com/ledgerlabs/ethereum-getting-started/wiki/Deploying-Your-First-Contract)
-- [Auction]
+- [Auction dApp](https://github.com/ledgerlabs/ethereum-getting-started/wiki/Auction-dApp) March 18th
 - [Anatomy of an Ethereum Contract](https://github.com/ledgerlabs/ethereum-getting-started/wiki/Anatomy-of-a-Contract)
