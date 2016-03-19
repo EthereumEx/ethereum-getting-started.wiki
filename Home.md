@@ -19,3 +19,13 @@ In this guide we provide basic instructions for getting started with dApp develo
 Let's begin by getting our stack set up.  Although developing dApps that use the public Ethereum blockchain is in some sense no different than using a private blockchain or a local test blockchain, a few practical factors make it easier to start with controlled environments.  This guide will show you how to set up your own local blockchain and write some contracts. Of course, it's a work in progress, and will be continually updated in collaboration with our Toronto Ethereum Developers meetup group http://www.meetup.com/Ethereum-Developers/.
 
 Each component has its own page, accessible via the sidebar on the right hand side of this page.
+
+### Useful Links from Meetup
+#### March 18th, 2016
+* [Slock.it](https://slock.it/dao.html) just launched their DAO (decentralized autonomous organization) 
+* [Realtime solidity compiler](https://chriseth.github.io/browser-solidity/) 
+* [Solidity global variables](http://solidity.readthedocs.org/en/latest/miscellaneous.html?highlight=global%20variables#cheatsheet) 
+* Truffle: https://github.com/ConsenSys/truffle
+* Dapple: https://github.com/nexusdev/dapple
+* Embark: https://github.com/iurimatias/embark-framework
+* For privacy considerations: [Privacytools.io](https://Privacytools.io)
