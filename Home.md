@@ -3,7 +3,7 @@ Ethereum dApps have two key components:  the on-blockchain code that is used for
 
 In this guide we provide basic instructions for getting started with dApp development by using the Geth blockchain client for interacting with the blockchain and MeteorJS to create an HTML5 front end that interacts with it via Javascript APIs. For further details on each component of this stack, or to explore some of the many other possibilities for developing dApps on Ethereum, feel free to consult the following links as a reference:
 
-* [Homestead Documentation](https://ethereum-homestead.readthedocs.org/en/latest/)
+* [Homestead Documentation](http://www.ethdocs.org/)
 * [Ethereum Development Tutorial](https://github.com/ethereum/wiki/wiki/Ethereum-Development-Tutorial)
 * [Solidity Tutorial](https://solidity.readthedocs.org/en/latest/)
 * [Realtime Solidity Compiler](https://chriseth.github.io/browser-solidity/)
